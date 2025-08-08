@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Old Fight</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --primary-color: #98753d;
+      --secondary-color: #98753d;
+      --dark-color: #1a1a1a;
+      --light-color: #f4f4f4;
+    }
+
+    body {
+       background: url('https://cdn.discordapp.com/attachments/1398087763416449074/1403351067449622618/Banner.png?ex=68973c07&is=6895ea87&hm=4e7ae474f69980cb475047b61fea10ed3de4e9b0a718b92956236ffadd5bd17c&') no-repeat center center fixed;
+      background-size: cover;
+       background-color: var(--dark-color);
+      color: var(--light-color);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding-top: 7rem;
+      margin: 0;
+      animation: bgmove 30s linear infinite;
+      scroll-behavior: smooth;
+    }
+
+    /* شريط التنقل */
+    .navbar {
+      background: var(--dark-color);
+      padding: 0.5rem 2rem;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 1200px;
+      margin: 0 auto;
+      z-index: 9999;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      direction: rtl;
+      border-radius: 10px;
+    }
+
+    .logo {
+      color: var(--primary-color);
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      color: var(--light-color);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      background: var(--primary-color);
+      border: 1px solid var(--primary-color);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary-color);
+      background: transparent;
+      border-color: var(--primary-color);
+      transform: translateY(-2px);
+    }
+
+
+    section {
+      max-width: 1200px;
+      margin: 2rem auto 4rem auto;
+      padding: 0 1rem;
+      text-align: center;
+    }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      min-height: 70vh;
+      text-align: right;
+    }
+
+    .hero-content {
+      max-width: 600px;
+    }
+
+    .hero-title {
+      font-size: 4rem;
+      color: var(--primary-color);
+      font-weight: bold;
+      margin-bottom: 1rem;
+      letter-spacing: 2px;
+      text-shadow: 0 0 20px var(--primary-color);
+      line-height: 1.2;
+    }
+
+    .hero-subtitle {
+      font-size: 1.3rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-buttons a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 1rem 2rem;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      color: #fff;
+      box-shadow: 0 4px 20px var(--primary-color);
+      margin-right: 1rem;
+    }
+
+    .server-btn {
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      border: none;
+    }
+
+    .discord-btn {
+      background: linear-gradient(135deg, #5865F2 0%, #5865F2 100%);
+    }
+
+    .hero-buttons a:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 8px 30px var(--primary-color);
+    }
+
+    .hero-image img {
+      width: 400px;
+      height: 400px;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 30px var(--primary-color));
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    #about-section, #founders-section, #store-section {
+      display: none;
+    }
+
+    #about-section.active, #founders-section.active, #store-section.active {
+      display: block;
+    }
+
+    #about-section h1, #founders-section h1, #store-section h1 {
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+      font-size: 3rem;
+    }
+
+    #about-section p, #store-section p {
+      font-size: 1.2rem;
+      line-height: 2;
+      max-width: 800px;
+      margin: 0 auto 2rem auto;
+    }
+
+    .back-btn {
+      background-color: var(--primary-color);
+      color: #1a1a1a;
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .back-btn:hover {
+      background-color: #7a6228;
+    }
+
+    .founders-owners,
+    .founders-presidents {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .founder-card {
+      background: rgba(255,255,255,0.1);
+      padding: 1rem;
+      border-radius: 12px;
+      width: 220px;
+      box-shadow: 0 0 10px rgba(152, 117, 61, 0.7);
+      text-align: center;
+    }
+
+    .founder-img {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: 1rem;
+      border: 3px solid var(--primary-color);
+    }
+
+    .founder-name {
+      font-size: 1.3rem;
+      font-weight: bold;
+      margin-bottom: 0.3rem;
+    }
+
+    .founder-role {
+      font-size: 1rem;
+      color: var(--primary-color);
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-image img {
+        width: 300px;
+        height: 300px;
+        margin-top: 2rem;
+      }
+
+      .founders-owners,
+      .founders-presidents {
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .founder-card {
+        width: 90%;
+        max-width: 300px;
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شريط التنقل -->
+  <nav class="navbar">
+    <div class="logo">Old Fight</div>
+    <ul class="nav-links">
+      <li><a href="#hero-section" class="nav-link" data-section="hero">الرئيسية</a></li>
+      <li><a href="#about-section" class="nav-link" data-section="about">من نحن</a></li>
+      <li><a href="#founders-section" class="nav-link" data-section="founders">المؤسسين</a></li>
+      <li><a href="#store-section" class="nav-link" data-section="store">المتجر</a></li>
+    </ul>
+  </nav>
+
+  <!-- قسم الترحيب -->
+  <section id="hero-section" class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">مرحباً بك في اولد فايت</h1>
+      <p class="hero-subtitle">افضل سيرفر فايف ام تهديد فايتات و فعاليات وجوائز يومية</p>
+      <div class="hero-buttons">
+        <a href="fivem://connect/pzmky8" class="server-btn">
+          <i class="fas fa-gamepad"></i> الدخول للعبة
+        </a>
+        <a href="https://discord.gg/4a" class="discord-btn" target="_blank">
+          <i class="fab fa-discord"></i> انضم للديسكورد
+        </a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="https://cdn.discordapp.com/attachments/1402683704689692742/1403120158301491210/image.png?ex=68970dba&is=6895bc3a&hm=2833f962af02ee1822054b83e16cdd00b366856d3ae2639258a9401dce24fbd3&" alt="Dashboard Preview" />
+    </div>
+  </section>
+
+  <!-- قسم من نحن -->
+  <section id="about-section">
+    <h1>من نحن</h1>
+    <p>نحن فريق Old Fight، نقدم لك تجربة فريدة ومميزة في عالم فايف إم...</p>
+    <button class="back-btn">العودة إلى الرئيسية</button>
+  </section>
+
+<style>
+  /* تأثير نيون لبطاقات المؤسسين */
+  .founder-card {
+    background: rgba(255,255,255,0.1);
+    padding: 1rem;
+    border-radius: 12px;
+    width: 220px;
+    box-shadow: 0 0 20px var(--primary-color), 0 0 20px var(--primary-color);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    z-index: 1;
+  }
+
+  .founder-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px var(--primary-color), 0 0 20px var(--primary-color), 0 0 20px var(--primary-color);
+  }
+</style>
+
+<!-- قسم المؤسسين -->
+<section id="founders-section">
+  <h1>المؤسسين</h1>
+
+  <!-- Owners -->
+  <h2 style="color: var(--primary-color);">Owner</h2>
+  <div class="founders-owners">
+    <div class="founder-card">
+      <img src="https://cdn.discordapp.com/attachments/1360600859230343240/1403053409954828489/7d09ee9694b4b0ff88316e8f67ceeb4a.jpg?ex=6896cf90&is=68957e10&hm=07171e7d35e03f2ebe175e1234573634db6d7790aabeb20773f78480f8ce3059&" alt="Cross" class="founder-img" />
+      <div class="founder-name">Cross</div>
+      <div class="founder-role">Owner</div>
+    </div>
+    <div class="founder-card">
+      <img src="https://cdn.discordapp.com/attachments/1221217775671050380/1400565857830043678/2a4fd351a5fc97fb7f16453ab1757903.png?ex=6896fd59&is=6895abd9&hm=afba4d416d45104a5b1619844bce5f6fd92e59aade1bec638d812dafbe344828&" alt="SomeTwo" class="founder-img" />
+      <div class="founder-name">SomeTwo</div>
+      <div class="founder-role">Owner</div>
+    </div>
+  </div>
+
+  <!-- Presidents -->
+  <h2 style="color: var(--primary-color);">President</h2>
+  <div class="founders-presidents">
+    <div class="founder-card">
+      <img src="https://cdn.discordapp.com/attachments/1221217775671050380/1400566273502613636/image.png?ex=6896fdbc&is=6895ac3c&hm=b78ad5816198e91570551cd121e36c026865d903ff60e3ba83d5f81656504d04&" alt="Aro" class="founder-img" />
+      <div class="founder-name">Aro</div>
+      <div class="founder-role">President</div>
+    </div>
+    <div class="founder-card">
+      <img src="https://cdn.discordapp.com/attachments/1221217775671050380/1400684369915674805/294a16e246ae4cbe88b7669a723ec119.png?ex=6896c2f9&is=68957179&hm=faaa3d1586782bd1d9f9247158cf0d847a02b6436ba4cd963381a2df2cfa2326&" alt="7mod" class="founder-img" />
+      <div class="founder-name">7mod</div>
+      <div class="founder-role">President</div>
+    </div>
+  </div>
+
+  <button class="back-btn">العودة إلى الرئيسية</button>
+</section>
+
+
+
+<style>
+  /* كارت المنتج مع النيون */
+  .store-item {
+    background: rgba(255,255,255,0.1);
+    padding: 1rem;
+    border-radius: 12px;
+    width: 250px;
+    text-align: center;
+    box-shadow: 0 0 20px var(--primary-color), 0 0 20px var(--primary-color), 0 0 20px var(--primary-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  /* تأثير عند المرور */
+  .store-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px var(--primary-color), 0 0 20px var(--primary-color), 0 0 20px var(--primary-color);
+  }
+
+  /* زر الشراء */
+  .store-item button {
+    background: var(--primary-color);
+    color: #1a1a1a;
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .store-item button:hover {
+    background: #7a6228;
+  }
+</style>
+
+<!-- قسم المتجر -->
+<section id="store-section">
+  <h1>المتجر</h1>
+  <p>أهلاً بك في متجر Old Fight — هنا يمكنك شراء الباقات والمميزات لدعم السيرفر.</p>
+  <div style="display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center;">
+
+    <div class="store-item">
+      <h3 style="color: var(--primary-color);">باقة VIP</h3>
+      <p>منيو وسيارات خاصة</p>
+      <button>شراء</button>
+    </div>
+
+    <div class="store-item">
+      <h3 style="color: var(--primary-color);">سيارات خاصة</h3>
+      <p>سيارات مميزة</p>
+      <button>شراء</button>
+    </div>
+
+    <div class="store-item">
+      <h3 style="color: var(--primary-color);">ايدي ثنائي</h3>
+      <p>احصل على ايدي من رقمين</p>
+      <button>شراء</button>
+    </div>
+
+    <div class="store-item">
+      <h3 style="color: var(--primary-color);">ايدي ثلاثي</h3>
+      <p>احصل على ايدي من ثلاثة أرقام</p>
+      <button>شراء</button>
+    </div>
+
+    <div class="store-item">
+      <h3 style="color: var(--primary-color);">ايدي رباعي</h3>
+      <p>احصل على ايدي من أربعة أرقام</p>
+      <button>شراء</button>
+    </div>
+
+  </div>
+  <button class="back-btn" style="margin-top: 2rem;">العودة إلى الرئيسية</button>
+</section>
+
+
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const heroSection = document.getElementById('hero-section');
+      const aboutSection = document.getElementById('about-section');
+      const foundersSection = document.getElementById('founders-section');
+      const storeSection = document.getElementById('store-section');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const backBtns = document.querySelectorAll('.back-btn');
+
+      function showSection(section) {
+        heroSection.style.display = 'none';
+        aboutSection.style.display = 'none';
+        foundersSection.style.display = 'none';
+        storeSection.style.display = 'none';
+
+        if (section === 'about') {
+          aboutSection.style.display = 'block';
+        } else if (section === 'founders') {
+          foundersSection.style.display = 'block';
+        } else if (section === 'store') {
+          storeSection.style.display = 'block';
+        } else {
+          heroSection.style.display = 'flex';
+        }
+      }
+
+      navLinks.forEach(link => {
+        link.addEventListener('click', e => {
+          e.preventDefault();
+          const section = link.getAttribute('data-section');
+          if (section) {
+            showSection(section);
+          }
+        });
+      });
+
+      backBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          showSection('hero');
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
